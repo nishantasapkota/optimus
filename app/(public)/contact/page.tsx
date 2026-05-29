@@ -11,6 +11,10 @@ export default function ContactPage() {
         description="Have questions about studying abroad? Our expert consultants are here to guide you every step of the way. Reach out to us today!"
         breadcrumbItems={[{ label: "Contact Us" }]}
         badge="Global Support Network"
+        heroImage={{
+          src: "/page-headers/uk-student-contact.png",
+          alt: "Student in front of the United Kingdom study abroad contact channels",
+        }}
       />
 
       {/* Main Contact Section (Reused) */}

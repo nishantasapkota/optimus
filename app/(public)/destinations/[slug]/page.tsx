@@ -92,6 +92,10 @@ export default async function DestinationDetailPage({ params }: DestinationPageP
           { label: "Destinations", href: "/destinations" },
           { label: destination.name },
         ]}
+        heroImage={{
+          src: destination.image || "/page-headers/destination-cards.png",
+          alt: `Study in ${destination.name}`,
+        }}
       />
 
       <section className="py-16 md:py-20">

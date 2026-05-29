@@ -1,53 +1,90 @@
 "use client"
 
 import { Breadcrumb } from "@/components/public/breadcrumb"
-import { Sparkles } from "lucide-react"
+import { Compass } from "lucide-react"
 import { motion } from "framer-motion"
+import Image from "next/image"
 
 interface PageHeroProps {
   badge?: string
   title: React.ReactNode
   description: string
   breadcrumbItems?: { label: string; href?: string }[]
+  heroImage?: {
+    src: string
+    alt: string
+    objectPosition?: string
+  }
 }
 
-export function PageHero({ badge = "Institutional Grade Excellence", title, description, breadcrumbItems }: PageHeroProps) {
+export function PageHero({
+  badge = "Institutional Grade Excellence",
+  title,
+  description,
+  breadcrumbItems,
+  heroImage,
+}: PageHeroProps) {
   return (
-    <section className="relative min-h-[520px] flex items-center overflow-hidden bg-slate-950 pt-28 pb-24">
+    <section
+      className={`relative isolate flex overflow-hidden bg-[#061224] pt-28 text-white ${
+        heroImage ? "min-h-[540px] items-stretch pb-0" : "min-h-[440px] items-center pb-16"
+      }`}
+    >
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_12%_18%,rgba(37,99,235,0.3),transparent_62%),radial-gradient(60%_70%_at_85%_10%,rgba(220,38,38,0.26),transparent_55%)]" />
-        <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(180deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:48px_48px]" />
-        <div className="absolute -bottom-40 right-[-10%] h-[420px] w-[420px] rounded-full bg-blue-500/20 blur-[160px]" />
-        <div className="absolute top-10 left-[-10%] h-[360px] w-[360px] rounded-full bg-red-500/20 blur-[140px]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900/60 to-slate-950" />
+        <div className="absolute inset-0 bg-[linear-gradient(115deg,#071326_0%,#0d2342_46%,#a01d2c_100%)]" />
+        <div className="absolute inset-0 opacity-[0.16] [background-image:linear-gradient(135deg,rgba(255,255,255,0.32)_1px,transparent_1px)] [background-size:26px_26px]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#061224] to-transparent" />
+        <div className="absolute left-0 top-0 h-full w-1/2 bg-[linear-gradient(90deg,rgba(6,18,36,0.95),rgba(6,18,36,0.72),transparent)]" />
+
+        {heroImage && (
+          <Image
+            src={heroImage.src}
+            alt={heroImage.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-35 mix-blend-luminosity lg:opacity-45"
+            style={{ objectPosition: heroImage.objectPosition ?? "center" }}
+          />
+        )}
+
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,18,36,0.98)_0%,rgba(6,18,36,0.9)_42%,rgba(6,18,36,0.38)_100%)]" />
       </div>
 
-      <div className="container relative z-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <div
+        className={`container relative z-20 grid w-full ${
+          heroImage ? "pb-0 pt-8 md:pt-10 lg:pt-12" : "py-8 md:py-10 lg:py-12"
+        }`}
+      >
+        <div
+          className={`grid w-full items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(320px,0.62fr)] ${
+            heroImage ? "min-h-[420px]" : ""
+          }`}
+        >
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-3xl"
+            className="flex max-w-3xl flex-col items-start justify-center lg:-translate-y-14"
           >
             {breadcrumbItems && (
-              <Breadcrumb items={breadcrumbItems} theme="dark" className="mb-10" />
+              <Breadcrumb items={breadcrumbItems} theme="dark" className="mb-6" />
             )}
 
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 shadow-[0_0_30px_rgba(255,255,255,0.08)] backdrop-blur-xl">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-blue-600 text-white shadow-[0_0_24px_rgba(59,130,246,0.45)]">
-                <Sparkles className="h-4 w-4 animate-spin-slow" />
+            <div className="inline-flex w-fit max-w-full items-center gap-3 border-l-2 border-red-500 bg-white/[0.07] px-4 py-3 shadow-[0_18px_48px_rgba(0,0,0,0.24)] backdrop-blur-md">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-white text-blue-950">
+                <Compass className="h-4 w-4" />
               </span>
-              <span className="text-[11px] md:text-xs font-semibold uppercase tracking-[0.35em] text-white/90">
+              <span className="min-w-0 text-xs font-bold uppercase text-white/90 md:text-sm">
                 {badge}
               </span>
             </div>
 
-            <h1 className="mt-8 text-3xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.05] drop-shadow-2xl">
+            <h1 className="mt-7 max-w-3xl text-4xl font-black leading-[1.03] text-white drop-shadow-2xl md:text-5xl lg:text-6xl">
               {title}
             </h1>
 
-            <p className="mt-6 text-white/80 text-lg md:text-xl lg:text-2xl font-medium max-w-2xl leading-relaxed">
+            <p className="mt-5 max-w-2xl border-l border-white/20 pl-5 text-base font-medium leading-relaxed text-blue-50/82 md:text-lg">
               {description}
             </p>
           </motion.div>
@@ -56,22 +93,32 @@ export function PageHero({ badge = "Institutional Grade Excellence", title, desc
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.12 }}
-            className="relative"
+            className={heroImage ? "relative w-full max-w-[640px] self-end justify-self-center lg:-translate-x-8 lg:translate-y-12 xl:-translate-x-12" : "relative"}
             aria-hidden="true"
           >
-            <div className="relative h-64 md:h-80 lg:h-[360px] overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-white/10 via-white/5 to-transparent p-6 shadow-[0_40px_80px_-60px_rgba(0,0,0,0.9)] backdrop-blur">
-              <div className="absolute -right-14 -top-14 h-36 w-36 rounded-full border border-white/15" />
-              <div className="absolute -left-16 bottom-6 h-48 w-48 rounded-full border border-white/10" />
-              <div className="absolute left-8 top-8 h-3 w-3 rounded-full bg-red-400 shadow-[0_0_18px_rgba(248,113,113,0.8)]" />
-              <div className="absolute right-10 bottom-10 h-4 w-4 rounded-full bg-blue-400 shadow-[0_0_22px_rgba(96,165,250,0.8)]" />
-              <div className="absolute inset-x-8 top-1/2 -translate-y-1/2 space-y-4">
-                <div className="h-2 w-24 rounded-full bg-white/25" />
-                <div className="h-2 w-40 rounded-full bg-white/10" />
-                <div className="h-2 w-32 rounded-full bg-white/20" />
+            {heroImage ? (
+              <div className="relative mx-auto h-80 w-full overflow-visible md:h-[430px] lg:h-[500px]">
+                <Image
+                  src={heroImage.src}
+                  alt={heroImage.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1280px) 44vw, (min-width: 1024px) 48vw, 92vw"
+                  className="origin-bottom scale-110 object-contain object-bottom drop-shadow-[0_34px_55px_rgba(0,0,0,0.45)] md:scale-[1.15] lg:scale-125"
+                  style={{ objectPosition: heroImage.objectPosition ?? "right bottom" }}
+                />
               </div>
-              <div className="absolute bottom-8 left-8 h-px w-16 bg-gradient-to-r from-red-400 via-white/30 to-transparent" />
-              <div className="absolute right-8 top-1/3 h-px w-24 bg-gradient-to-r from-transparent via-blue-300/40 to-transparent" />
-            </div>
+            ) : (
+              <div className="relative hidden h-72 overflow-hidden border border-white/12 bg-white/[0.06] shadow-[0_40px_80px_-60px_rgba(0,0,0,0.9)] backdrop-blur md:block lg:h-[380px]">
+                <div className="absolute inset-8 border border-white/12" />
+                <div className="absolute left-8 top-8 h-16 w-16 border-l-2 border-t-2 border-red-400" />
+                <div className="absolute bottom-8 right-8 h-16 w-16 border-b-2 border-r-2 border-blue-300" />
+                <div className="absolute left-12 top-1/2 h-px w-3/4 bg-white/20" />
+                <div className="absolute left-1/3 top-12 h-3/4 w-px bg-white/16" />
+                <div className="absolute bottom-16 left-12 h-2 w-28 bg-red-500" />
+                <div className="absolute bottom-16 left-44 h-2 w-44 bg-white/24" />
+              </div>
+            )}
           </motion.div>
         </div>
       </div>

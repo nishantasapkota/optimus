@@ -24,6 +24,10 @@ export default async function PrivacyPage() {
           { label: "Privacy Policy" },
         ]}
         badge={content.hero.badge}
+        heroImage={{
+          src: "/page-headers/global-advisor.png",
+          alt: "Optimus Global advisor for information and privacy support",
+        }}
       />
 
       <section className="py-20 md:py-24 bg-white">

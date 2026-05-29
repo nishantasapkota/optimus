@@ -50,6 +50,10 @@ export function BlogsPageClient() {
         description="Stay ahead with the latest trends, university updates, and scholarship opportunities curated by our experts."
         breadcrumbItems={[{ label: "Knowledge Hub" }]}
         badge="Global Knowledge Hub"
+        heroImage={{
+          src: "/page-headers/digital-student.png",
+          alt: "Student using digital channels for Optimus Global updates",
+        }}
       />
 
       {/* Main Content */}
@@ -240,4 +244,3 @@ export function BlogsPageClient() {
     </div>
   )
 }
-

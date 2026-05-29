@@ -1,18 +1,18 @@
 "use client";
 
-import { Button } from "@/components/ui/button"
-import Image from "next/image"
-import Link from "next/link"
-import { motion } from "framer-motion"
-import { ArrowRight } from "lucide-react"
-import { homeDefaultContent, type HomePageContent } from "@/lib/page-content"
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { homeDefaultContent, type HomePageContent } from "@/lib/page-content";
 
-type HeroContent = HomePageContent["hero"]
+type HeroContent = HomePageContent["hero"];
 
 export function Hero({ content }: { content?: HeroContent }) {
-  const hero = content ?? homeDefaultContent.hero
-  const leftStat = hero.floatingStats?.[0]
-  const rightStat = hero.floatingStats?.[1]
+  const hero = content ?? homeDefaultContent.hero;
+  const leftStat = hero.floatingStats?.[0];
+  const rightStat = hero.floatingStats?.[1];
 
   return (
     <section className="relative min-h-[600px] lg:min-h-[800px] flex items-center bg-white overflow-hidden">
@@ -60,7 +60,7 @@ export function Hero({ content }: { content?: HeroContent }) {
         >
           <div className="absolute inset-0  z-10 rounded-3xl" />
           <Image
-            src="/main.png"
+            src="/main1.png"
             alt="Student with flags"
             fill
             className="object-contain rounded-3xl"
@@ -82,7 +82,9 @@ export function Hero({ content }: { content?: HeroContent }) {
                 <p className="text-xs text-gray-500 font-bold uppercase">
                   {leftStat.labelTop}
                 </p>
-                <p className="text-sm font-black text-blue-900">{leftStat.labelBottom}</p>
+                <p className="text-sm font-black text-blue-900">
+                  {leftStat.labelBottom}
+                </p>
               </div>
             </motion.div>
           )}
@@ -102,7 +104,9 @@ export function Hero({ content }: { content?: HeroContent }) {
                 <p className="text-xs text-gray-500 font-bold uppercase">
                   {rightStat.labelTop}
                 </p>
-                <p className="text-sm font-black text-blue-900">{rightStat.labelBottom}</p>
+                <p className="text-sm font-black text-blue-900">
+                  {rightStat.labelBottom}
+                </p>
               </div>
             </motion.div>
           )}

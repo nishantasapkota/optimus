@@ -46,6 +46,10 @@ export default async function FounderPage() {
         title={content.hero.title}
         description={content.hero.description}
         breadcrumbItems={[{ label: "Founder" }]}
+        heroImage={{
+          src: "/page-headers/uk-student-contact.png",
+          alt: "Student representing Optimus Global leadership vision",
+        }}
       />
       <FounderSpotlight founder={content.founder} />
       <CtaJourney />

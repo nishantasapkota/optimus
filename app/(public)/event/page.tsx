@@ -115,6 +115,10 @@ export default function EventPage() {
         description="Join our admissions-focused event to get direct guidance on universities, scholarships, and intake planning."
         breadcrumbItems={[{ label: "Events", href: "/event" }, { label: event.title }]}
         badge="Admissions Event"
+        heroImage={{
+          src: "/page-headers/social-posts.png",
+          alt: "Study abroad event updates and destination highlights",
+        }}
       />
 
       <section className="relative -mt-14 pb-24">

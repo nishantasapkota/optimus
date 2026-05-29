@@ -34,6 +34,10 @@ export default async function DestinationsPage() {
         }
         description="Explore active study destination pages managed from the CMS and guide students into country-specific landing pages."
         breadcrumbItems={[{ label: "Destinations" }]}
+        heroImage={{
+          src: "/page-headers/destination-cards.png",
+          alt: "Graduate choosing study destinations in Australia, the United Kingdom, and Canada",
+        }}
       />
 
       <section className="bg-white py-16 md:py-20">

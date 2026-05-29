@@ -56,6 +56,10 @@ export default function AboutUsPage() {
         title={content.hero.title}
         description={content.hero.description}
         breadcrumbItems={[{ label: "About Us" }]}
+        heroImage={{
+          src: "/page-headers/student-orange.png",
+          alt: "Smiling international student pointing toward Optimus Global study abroad guidance",
+        }}
       />
 
       {/* Building Connections Section */}

@@ -88,6 +88,10 @@ export default function StudentCounselingPage() {
         description="Unlock your potential with personalized strategic counseling tailored to your global academic goals."
         breadcrumbItems={[{ label: "Mentorship Channel" }]}
         badge="Strategic Mentorship"
+        heroImage={{
+          src: "/page-headers/counseling-session.png",
+          alt: "Student counseling session with an education advisor",
+        }}
       />
 
       {/* Form Section */}
@@ -301,4 +305,3 @@ function MapPinIcon(props:any) {
     </svg>
   )
 }
-

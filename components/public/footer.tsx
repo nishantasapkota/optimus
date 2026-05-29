@@ -3,6 +3,7 @@ import { getBusinessDetails } from "@/lib/db-utils"
 import Link from "next/link"
 import Image from "next/image"
 import { normalizeBusinessOffices } from "@/lib/business-contact"
+import { RegistrationCertificateDialog } from "@/components/public/registration-certificate-dialog"
 
 export async function Footer() {
   const details = await getBusinessDetails()
@@ -174,20 +175,25 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-6 items-center">
-          <p className="text-white/40 text-[11px] font-bold uppercase tracking-[0.25em]">
-            © {new Date().getFullYear()} {businessName}. All rights reserved.
-          </p>
-          <div className="flex gap-6">
-            {legalLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-white/50 hover:text-white text-[11px] font-bold uppercase tracking-[0.25em] transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+        <div className="mt-16 flex flex-col gap-5 border-t border-white/10 pt-8">
+          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+            <p className="text-white/40 text-[11px] font-bold uppercase tracking-[0.25em]">
+              © {new Date().getFullYear()} {businessName}. All rights reserved.
+            </p>
+            <div className="flex gap-6">
+              {legalLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="text-white/50 hover:text-white text-[11px] font-bold uppercase tracking-[0.25em] transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="text-center text-[11px] font-bold uppercase tracking-[0.2em] md:text-right">
+            <RegistrationCertificateDialog />
           </div>
         </div>
       </div>

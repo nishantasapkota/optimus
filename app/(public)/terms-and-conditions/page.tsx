@@ -24,6 +24,10 @@ export default async function TermsAndConditionsPage() {
           { label: "Terms & Conditions" },
         ]}
         badge={content.hero.badge}
+        heroImage={{
+          src: "/page-headers/global-advisor.png",
+          alt: "Optimus Global advisor for terms and support",
+        }}
       />
 
       <section className="py-20 md:py-24 bg-white">

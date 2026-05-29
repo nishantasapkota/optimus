@@ -96,6 +96,10 @@ export default async function SuccessStoriesPage() {
         }
         description="Meet students who turned careful planning, strong applications, and steady guidance into admission and study abroad milestones."
         breadcrumbItems={[{ label: "Success Stories" }]}
+        heroImage={{
+          src: "/page-headers/student-orange.png",
+          alt: "Successful student pointing toward study abroad opportunities",
+        }}
       />
 
       <section className="bg-white py-16 md:py-20">

@@ -24,6 +24,10 @@ export default async function ServicesPage() {
         title="Services"
         description="Comprehensive support across admissions, visa planning, academic guidance, and test preparation."
         breadcrumbItems={[{ label: "Services" }]}
+        heroImage={{
+          src: "/page-headers/counseling-session.png",
+          alt: "Student consulting with an education counselor",
+        }}
       />
 
       <section className="py-16 md:py-24 bg-white">

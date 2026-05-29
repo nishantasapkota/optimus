@@ -16,6 +16,10 @@ export default function OnlineConsultationPage() {
         description="Connect with our global consultants from anywhere in the world. Precision guidance delivered directly to your screen."
         breadcrumbItems={[{ label: "Virtual Consultation" }]}
         badge="Global Virtual Connect"
+        heroImage={{
+          src: "/page-headers/digital-student.png",
+          alt: "Student receiving online consultation through digital channels",
+        }}
       />
 
       {/* Benefits Content */}

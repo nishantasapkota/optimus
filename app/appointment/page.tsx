@@ -83,6 +83,10 @@ export default function AppointmentPage() {
           { label: "Home", href: "/" },
           { label: "Appointment" },
         ]}
+        heroImage={{
+          src: "/page-headers/counseling-session.png",
+          alt: "Appointment counseling meeting with an education advisor",
+        }}
       />
 
       <section className="px-4 py-12 md:py-16">

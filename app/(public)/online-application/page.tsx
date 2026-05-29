@@ -250,6 +250,10 @@ export default function OnlineApplicationPage() {
         description="Complete your profile step-by-step and submit a verified application package to our counseling team."
         breadcrumbItems={[{ label: "Online Application" }]}
         badge="Guided Application Wizard"
+        heroImage={{
+          src: "/page-headers/global-advisor.png",
+          alt: "Global advisor supporting an online application for study destinations",
+        }}
       />
 
       <section className="relative -mt-14 pb-24">
