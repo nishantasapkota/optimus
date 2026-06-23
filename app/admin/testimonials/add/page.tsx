@@ -2,18 +2,20 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, Loader2, Upload } from "lucide-react"
+import { ArrowLeft, ImageIcon, Loader2, Upload } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "sonner"
+import { MediaPickerDialog } from "@/components/media-picker-dialog"
 import Link from "next/link"
 
 export default function AddTestimonialPage() {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
+  const [mediaPickerOpen, setMediaPickerOpen] = useState(false)
   const [formData, setFormData] = useState({
     name: "",
     designation: "",
@@ -108,11 +110,21 @@ export default function AddTestimonialPage() {
                   onChange={handleChange}
                   required
                 />
-                <Button type="button" variant="outline" size="icon">
-                  <Upload className="h-4 w-4" />
+                <Button type="button" variant="outline" onClick={() => setMediaPickerOpen(true)}>
+                  <ImageIcon className="h-4 w-4 mr-2" />
+                  Browse
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground">Provide a URL for the person's photo.</p>
+              {formData.image && (
+                <div className="mt-2 relative aspect-video w-full max-w-xs rounded-lg overflow-hidden border">
+                  <img
+                    src={formData.image || "/placeholder.svg"}
+                    alt="Testimonial preview"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+              <p className="text-xs text-muted-foreground">Provide a URL for the person&apos;s photo.</p>
             </div>
 
             <div className="space-y-2">
@@ -147,6 +159,13 @@ export default function AddTestimonialPage() {
           </form>
         </CardContent>
       </Card>
+
+      <MediaPickerDialog
+        open={mediaPickerOpen}
+        onOpenChange={setMediaPickerOpen}
+        onSelect={(url) => setFormData((prev) => ({ ...prev, image: url }))}
+        currentImage={formData.image}
+      />
     </div>
   )
 }
