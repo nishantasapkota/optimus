@@ -175,11 +175,16 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-5 border-t border-white/10 pt-8">
+        <div className="mt-16 flex flex-col gap-2 border-t border-white/10 pt-8">
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-            <p className="text-white/40 text-[11px] font-bold uppercase tracking-[0.25em]">
-              © {new Date().getFullYear()} {businessName}. All rights reserved.
-            </p>
+            <div className="flex flex-col items-center gap-3 md:items-start">
+              <p className="text-white/40 text-[11px] font-bold uppercase tracking-[0.25em]">
+                © {new Date().getFullYear()} {businessName}. All rights reserved.
+              </p>
+              <div className="text-white/40 text-[11px] font-bold uppercase tracking-[0.25em]">
+                <RegistrationCertificateDialog />
+              </div>
+            </div>
             <div className="flex gap-6">
               {legalLinks.map((link) => (
                 <Link
@@ -192,8 +197,8 @@ export async function Footer() {
               ))}
             </div>
           </div>
-          <div className="text-center text-[11px] font-bold uppercase tracking-[0.2em] md:text-right">
-            <RegistrationCertificateDialog />
+          <div className="text-center text-[11px] text-white/40 tracking-[0.2em] md:text-right">
+            Developed by Karuna IT
           </div>
         </div>
       </div>
