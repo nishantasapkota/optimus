@@ -538,6 +538,105 @@ export async function deleteAppointment(id: string) {
   return result
 }
 
+export type LeadStatus = "new" | "contacted" | "follow_up" | "qualified" | "enrolled" | "closed"
+
+export interface NursingLead {
+  _id?: ObjectId
+  fullName: string
+  mobileNumber: string
+  whatsappNumber?: string
+  ceeStatus: string
+  ceeRankScore?: string
+  plusTwoGpa?: string
+  englishGrade?: string
+  ieltsPteStatus?: string
+  preferredCourse: string
+  preferredDestination: string
+  currentCity: string
+  status: LeadStatus
+  assignedCounselorId?: string
+  assignedCounselor?: string
+  followUpNote?: string
+  campaignSource?: string
+  campaignMedium?: string
+  campaignName?: string
+  campaignContent?: string
+  discoverySource?: string
+  discoverySourceOther?: string
+  createdAt: Date
+  updatedAt: Date
+}
+
+export async function getNursingLeads({
+  page = 1,
+  limit = 25,
+  search = "",
+  status,
+}: {
+  page?: number
+  limit?: number
+  search?: string
+  status?: string
+} = {}) {
+  const db = await getDatabase()
+  const filter: Record<string, unknown> = {}
+  if (status && status !== "all") filter.status = status
+  if (search.trim()) {
+    const escapedSearch = search.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    const searchPattern = new RegExp(escapedSearch, "i")
+    filter.$or = [
+      { fullName: searchPattern },
+      { mobileNumber: searchPattern },
+      { currentCity: searchPattern },
+      { preferredCourse: searchPattern },
+    ]
+  }
+  const safePage = Math.max(1, page)
+  const safeLimit = Math.min(Math.max(1, limit), 100)
+  const collection = db.collection<NursingLead>("nursing_leads")
+  const [leads, total] = await Promise.all([
+    collection.find(filter).sort({ createdAt: -1 }).skip((safePage - 1) * safeLimit).limit(safeLimit).toArray(),
+    collection.countDocuments(filter),
+  ])
+  return { leads, total, page: safePage, limit: safeLimit }
+}
+
+export async function exportNursingLeads({ search = "", status }: { search?: string; status?: string } = {}) {
+  const db = await getDatabase()
+  const filter: Record<string, unknown> = {}
+  if (status && status !== "all") filter.status = status
+  if (search.trim()) {
+    const escapedSearch = search.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    const searchPattern = new RegExp(escapedSearch, "i")
+    filter.$or = [
+      { fullName: searchPattern },
+      { mobileNumber: searchPattern },
+      { currentCity: searchPattern },
+      { preferredCourse: searchPattern },
+    ]
+  }
+  return db.collection<NursingLead>("nursing_leads").find(filter).sort({ createdAt: -1 }).toArray()
+}
+
+export async function createNursingLead(lead: Omit<NursingLead, "_id" | "createdAt" | "updatedAt">) {
+  const db = await getDatabase()
+  return db.collection<NursingLead>("nursing_leads").insertOne({ ...lead, createdAt: new Date(), updatedAt: new Date() })
+}
+
+export async function updateNursingLead(id: string, lead: Partial<NursingLead>) {
+  const db = await getDatabase()
+  const safeLead = stripImmutableFields({ ...lead } as any)
+  return db.collection<NursingLead>("nursing_leads").updateOne(
+    { _id: new ObjectId(id) },
+    { $set: { ...safeLead, updatedAt: new Date() } },
+  )
+}
+
+export async function deleteNursingLead(id: string) {
+  const db = await getDatabase()
+  return db.collection<NursingLead>("nursing_leads").deleteOne({ _id: new ObjectId(id) })
+}
+
 // Media interface and operations
 export interface Media {
   _id?: ObjectId

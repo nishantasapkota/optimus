@@ -128,7 +128,7 @@ export default async function HomePage() {
       <Contact content={homeContent.contact} />
       <CtaJourney content={homeContent.ctaJourney} />
       <Testimonials content={homeContent.testimonials} />
-      {homeContent.popup.enabled ? <HomePopup initialEvent={event} /> : null}
+      <HomePopup />
     </div>
   )
 }

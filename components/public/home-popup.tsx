@@ -3,42 +3,11 @@
 import { useEffect, useState } from "react"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { Calendar, MapPin, Sparkles, X, ArrowRight, Bell, CheckCircle2 } from "lucide-react"
-import Image from "next/image"
+import { Sparkles, X, ArrowRight, Bell, CheckCircle2, GraduationCap } from "lucide-react"
 import Link from "next/link"
 import { motion } from "framer-motion"
 
-interface HomePopupProps {
-  initialEvent?: {
-    title?: string
-    description?: string
-    date?: string
-    location?: string
-    image?: string
-    slug?: string
-  } | null
-}
-
-function getPlainTextFromHtml(value?: string) {
-  if (!value) return ""
-
-  return value
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/<\/(p|div|li|h[1-6])>/gi, " ")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&rsquo;/g, "'")
-    .replace(/&lsquo;/g, "'")
-    .replace(/&rdquo;/g, '"')
-    .replace(/&ldquo;/g, '"')
-    .replace(/\s+/g, " ")
-    .trim()
-}
-
-export function HomePopup({ initialEvent }: HomePopupProps) {
+export function HomePopup() {
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
@@ -52,21 +21,6 @@ export function HomePopup({ initialEvent }: HomePopupProps) {
     setIsOpen(false)
   }
 
-  const displayEvent = initialEvent || {
-    title: "Global Education Expo 2025",
-    description: "Meet top UK university representatives and explore scholarship opportunities for the upcoming intake.",
-    date: "Coming Soon",
-    location: "Optimus Global Head Office",
-    image: "/professional-team-meeting.png",
-    slug: "global-expo-2025"
-  }
-
-  const description =
-    getPlainTextFromHtml(displayEvent.description) ||
-    "Connect with our counseling team and discover the right university pathway for your profile."
-  const shortDescription =
-    description.length > 190 ? `${description.slice(0, 187)}...` : description
-
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent
@@ -74,19 +28,11 @@ export function HomePopup({ initialEvent }: HomePopupProps) {
         className="sm:max-w-5xl p-0 overflow-hidden border border-slate-200 rounded-[2rem] bg-white shadow-2xl overflow-y-auto max-h-[92vh]"
       >
         <DialogTitle className="sr-only">
-          {displayEvent.title || "Featured announcement"}
+          UK Nursing counselling
         </DialogTitle>
-        <div className="grid md:grid-cols-[1.1fr_0.9fr]">
-          <div className="relative min-h-[320px] md:min-h-[540px] overflow-hidden">
-            <Image
-              src={displayEvent.image || "/professional-team-meeting.png"}
-              alt={displayEvent.title || "Upcoming event"}
-              fill
-              className="object-cover scale-105"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-950/95 via-blue-900/75 to-red-700/55" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.35),transparent_40%)]" />
+        <div className="grid md:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative min-h-[280px] overflow-hidden bg-gradient-to-br from-blue-950 via-blue-800 to-cyan-700 p-8 md:min-h-[500px]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.28),transparent_42%)]" />
 
             <div className="absolute left-6 top-6 z-20">
               <motion.div
@@ -96,7 +42,7 @@ export function HomePopup({ initialEvent }: HomePopupProps) {
                 className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/20 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                Featured Announcement
+                CEE Aspirants 2026
               </motion.div>
             </div>
 
@@ -107,28 +53,16 @@ export function HomePopup({ initialEvent }: HomePopupProps) {
               className="absolute bottom-6 left-6 right-6 z-20 space-y-5"
             >
               <div className="space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">Upcoming Event</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">UK Bachelor&apos;s in Nursing</p>
                 <h2 className="text-2xl sm:text-3xl font-semibold text-white leading-tight">
-                  {displayEvent.title}
+                  Turn your CEE result into a global nursing career.
                 </h2>
-                <p className="text-sm text-white/85 leading-relaxed">{shortDescription}</p>
+                <p className="text-sm text-white/85 leading-relaxed">Get a personalised eligibility review, university shortlist, and scholarship guidance from our UK admissions team.</p>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-white/25 bg-white/15 px-4 py-3 backdrop-blur-md">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-white/70">Date</p>
-                  <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-white">
-                    <Calendar className="h-4 w-4" />
-                    {displayEvent.date || "Coming soon"}
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-white/25 bg-white/15 px-4 py-3 backdrop-blur-md">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-white/70">Location</p>
-                  <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-white">
-                    <MapPin className="h-4 w-4" />
-                    {displayEvent.location || "Optimus Global Head Office"}
-                  </p>
-                </div>
+              <div className="rounded-2xl border border-white/25 bg-white/15 px-4 py-3 backdrop-blur-md">
+                <p className="text-[11px] uppercase tracking-[0.16em] text-white/70">Designed for</p>
+                <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-white"><GraduationCap className="h-4 w-4" /> +2 graduates and CEE aspirants</p>
               </div>
             </motion.div>
           </div>
@@ -151,23 +85,23 @@ export function HomePopup({ initialEvent }: HomePopupProps) {
               <div className="space-y-4 pt-7 md:pt-2">
                 <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-700">
                   <Bell className="h-3.5 w-3.5" />
-                  First Visit Highlight
+                  Limited counselling slots
                 </div>
                 <h3 className="text-2xl font-semibold text-slate-900 leading-tight">
-                  Plan your next move with our admissions experts.
+                  Study Bachelor&apos;s in Nursing in the UK.
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-600">
-                  Reserve your seat now to meet advisors, review scholarship pathways, and get direct answers for your intake timeline.
+                  Tell us about your CEE and academic profile. We&apos;ll help you understand your best-fit route to a UK nursing degree.
                 </p>
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Why attend</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">What you&apos;ll receive</p>
                 <div className="mt-3 space-y-2.5">
                   {[
-                    "University shortlisting based on your profile",
-                    "Latest visa and scholarship guidance",
-                    "One-on-one discussion with our team",
+                    "Free profile and eligibility assessment",
+                    "UK university and scholarship shortlist",
+                    "One-on-one counselling with an expert",
                   ].map((item) => (
                     <div key={item} className="flex items-start gap-2 text-sm text-slate-700">
                       <CheckCircle2 className="h-4 w-4 text-red-600 mt-0.5 shrink-0" />
@@ -178,9 +112,9 @@ export function HomePopup({ initialEvent }: HomePopupProps) {
               </div>
 
               <div className="flex flex-col gap-3">
-                <Link href="/event" className="w-full">
+                <Link href="/uk-nursing" className="w-full" onClick={handleClose}>
                   <Button className="h-12 w-full rounded-xl bg-slate-900 text-white hover:bg-red-600 transition group">
-                    View Event Details
+                    Get Free Counseling
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>

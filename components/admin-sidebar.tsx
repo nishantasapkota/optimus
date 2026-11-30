@@ -16,6 +16,7 @@ import {
   Globe,
   Handshake,
   GraduationCap,
+  ClipboardList,
 } from "lucide-react"
 
 const navigation = [
@@ -58,6 +59,11 @@ const navigation = [
     name: "Counseling",
     href: "/admin/student-counseling",
     icon: Users,
+  },
+  {
+    name: "Leads",
+    href: "/admin/leads",
+    icon: ClipboardList,
   },
   {
     name: "Appointments",
